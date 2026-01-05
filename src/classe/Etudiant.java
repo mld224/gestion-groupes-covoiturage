@@ -1,11 +1,6 @@
 package classe;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 
 public class Etudiant {
@@ -25,32 +20,44 @@ public class Etudiant {
     private final Map<String, Double> notes;
 
     // Constructeur
-    public Etudiant(String id, String nom, String prenom, double moyenne, String genre,
-                    String typeBac, String statut, boolean hasCompany) {
-
-        if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("L'id étudiant ne peut pas être vide.");
-        }
-
-        this.id = id.trim();
-        this.nom = nom == null ? "" : nom.trim();
-        this.prenom = prenom == null ? "" : prenom.trim();
+    public Etudiant(String nom, String prenom, String id, double moyenne, String genre, 
+                    boolean demAnglophone, List<String> options) {
+        
+        if (id == null || id.isBlank()) throw new IllegalArgumentException("ID vide");
+        
+        this.id = id;
+        this.nom = nom;
+        this.prenom = prenom;
         this.moyenne = moyenne;
-        this.genre = genre == null ? "" : genre.trim();
-        this.typeBac = typeBac == null ? "" : typeBac.trim();
-        this.statut = statut == null ? "" : statut.trim();
-        this.hasCompany = hasCompany;
-
+        this.genre = genre;
+        this.demAnglophone = demAnglophone;
+        
+        this.typeBac = "General";
+        this.statut = "Standard";
+        this.hasCompany = false;
         this.notes = new HashMap<>();
-        this.options = new ArrayList<>();
-        this.demAnglophone = false;
+        this.options = options != null ? new ArrayList<>(options) : new ArrayList<>();
         this.covoiturage = null;
     }
     
-    // ---------------------------------------
-    //              GETTERS
-    //----------------------------------------
+    public Etudiant(String id, String nom, String prenom, double moyenne, 
+            String genre, boolean hasCompany, boolean demAnglophone, String optionPrincipale) {
+		this.notes = null;
+		this.id = id;
+		this.nom = nom;
+		this.prenom = prenom;
+		this.moyenne = moyenne;
+		this.genre = genre;
+		this.hasCompany = hasCompany;
+		this.demAnglophone = demAnglophone;
+		
+		this.options = new ArrayList<>();
+		if (optionPrincipale != null && !optionPrincipale.isEmpty()) {
+		    this.options.add(optionPrincipale);
+		}
+    }
 
+	//              GETTERS
     public String getId() { return id; }
     public String getNom() { return nom; }
     public String getPrenom() {return prenom;}
@@ -131,7 +138,7 @@ public class Etudiant {
 
     @Override
     public String toString() {
-        return id + ":" + nom 
+        return id + ":" + nom + " " + prenom + " - " + genre 
         		+ " (moy=" + moyenne
         		+ ")";
     }

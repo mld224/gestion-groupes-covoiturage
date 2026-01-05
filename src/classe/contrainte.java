@@ -1,9 +1,6 @@
 package classe;
 
-import java.util.List;
 import java.util.function.Predicate;
-
-import algorithme.*;
 
 public class Contrainte {
     private String idContrainte;
@@ -22,7 +19,8 @@ public class Contrainte {
     private Predicate<Etudiant> creerRegle(String type, String valeur) {
         switch (type.toUpperCase()) {
             case "COVOITURAGE":
-                return etudiant -> etudiant.getCovoiturage().equalsIgnoreCase(valeur);
+                return etudiant -> etudiant.getCovoiturage() != null && 
+                                   etudiant.getCovoiturage().getIdCovoiturage().equalsIgnoreCase(valeur);
             case "ANGLOPHONE":
                 return etudiant -> etudiant.isAnglophone() == Boolean.parseBoolean(valeur);
             case "OPTION":
@@ -81,10 +79,10 @@ public class Contrainte {
     }
 
     public boolean verifierAjoutAnglophone(Etudiant e, Groupe g){
-        if (e.isAnglophone()){
-            return g.Anglophone();
+        if (g.taille() == 0) {
+            return true;
         }
-        return true;
+        return e.isAnglophone() == g.isAnglophone();
     }
 
     public boolean verifierAjoutOption(Etudiant e, Groupe g){

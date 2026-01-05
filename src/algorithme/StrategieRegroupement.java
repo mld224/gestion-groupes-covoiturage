@@ -11,6 +11,7 @@ public interface StrategieRegroupement {
 	 * au groupe existant qui minimise le nouvel écart maximal de moyenne entre tous les groupes,
 	 * tout en respectant les contraintes locales et les tailles maximales.
 	 */
-	List<Groupe> formerGroupes(List<Etudiant> etudiants, List<Groupe> groupes, List<Contrainte> contraintes,
-			int tailleMin, int tailleMax) throws Exception;
+	List<Groupe> formerGroupes(List<Etudiant> etudiants, List<Groupe> groupes);
+
+	String getNomStrategie();
 }
