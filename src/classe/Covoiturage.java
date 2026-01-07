@@ -17,10 +17,17 @@ public class Covoiturage {
     }
 
     public void ajouterParticipant(Etudiant e) {
-        if (e == null) 
+        if (e == null)
             throw new IllegalArgumentException("Étudiant nul interdit.");
-        if (!participants.contains(e))
-            participants.add(e);
+
+        if (participants.contains(e)) return;
+
+        // AJOUT : max 3 étudiants par covoiturage
+        if (participants.size() >= 3) {
+            throw new IllegalStateException("Un covoiturage ne peut pas dépasser 3 étudiants.");
+        }
+
+        participants.add(e);
     }
 
     public void retirerParticipant(Etudiant e) {

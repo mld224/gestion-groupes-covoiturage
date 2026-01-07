@@ -33,8 +33,20 @@ public class CreationGroupe {
             case "forcebrute":
                 strategie = new AlgoForceBrute();
                 break;
+
+            // ===== AJOUT : TES 3 ALGOS COVOIT =====
+            case "covoit_bestfit":
+                strategie = new CovoitGloutonBestFit();
+                break;
+            case "covoit_roundrobin":
+                strategie = new CovoitGloutonRoundRobin();
+                break;
+            case "covoit_forcebrute":
+                strategie = new CovoitForceBrute();
+                break;
+
             default:
-                throw new IllegalArgumentException("Méthode inconnue : " + methode + ". Utilisez 'glouton' ou 'forcebrute'.");
+                throw new IllegalArgumentException("Méthode inconnue : " + methode + ". Utilisez 'glouton', 'forcebrute', 'covoit_bestfit', 'covoit_roundrobin' ou 'covoit_forcebrute'.");
         }
         this.groupes = preparerGroupesVides();
 
