@@ -1,21 +1,21 @@
 package algorithme;
 
-import java.util.*;
 import classe.Etudiant;
 import classe.Groupe;
+import java.util.*;
 
 public class CovoitGloutonBestFit implements StrategieRegroupement {
 
     @Override
     public String getNomStrategie() {
         return "Covoiturage - Glouton BestFit";
+
     }
 
     @Override
     public List<Groupe> formerGroupes(List<Etudiant> etudiants, List<Groupe> groupes) {
         List<List<Etudiant>> blocs = CovoitUtils.construireBlocs(etudiants);
-
-        // 3 puis 2 puis 1
+       
         blocs.sort((a, b) -> Integer.compare(b.size(), a.size()));
 
         for (List<Etudiant> bloc : blocs) {

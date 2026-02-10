@@ -1,91 +1,98 @@
 package main;
 
 import algorithme.*;
-import classe.*;
+import classe.Covoiturage;
+import classe.Etudiant;
+import classe.Groupe;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class main {
 
-    private static List<Etudiant> listeEtudiants = new ArrayList<>();
-
     public static void main(String[] args) {
 
-        listeEtudiants.add(new Etudiant("Durand", "Alice", "E001", 12.5, "F", true, Arrays.asList("Info", "Anglais")));
-        listeEtudiants.add(new Etudiant("Martin", "Bob", "E002", 15.0, "M", false, Arrays.asList("Info")));
-        listeEtudiants.add(new Etudiant("Lefevre", "Chloé", "E003", 9.5, "F", true, Arrays.asList("Marketing", "Anglais")));
-        listeEtudiants.add(new Etudiant("Dubois", "David", "E004", 11.0, "M", false, Arrays.asList("Info")));
-        listeEtudiants.add(new Etudiant("Moreau", "Emma", "E005", 14.0, "F", false, Arrays.asList("Info")));
-        listeEtudiants.add(new Etudiant("Petit", "Francois", "E006", 10.0, "M", true, Arrays.asList("Marketing")));
+        // ===============================
+        //        ETUDIANTS
+        // ===============================
+        List<Etudiant> etudiants = new ArrayList<>();
 
-        List<Groupe> groupesExistants = new ArrayList<>();
+        etudiants.add(new Etudiant("1", "Ali", "A", 12.5, "M", false, false, ""));
+        etudiants.add(new Etudiant("2", "Sara", "S", 14.0, "F", false, false, ""));
+        etudiants.add(new Etudiant("3", "Omar", "O", 10.0, "M", false, false, ""));
+        etudiants.add(new Etudiant("4", "Lina", "L", 13.0, "F", false, false, ""));
+        etudiants.add(new Etudiant("5", "Yassine", "Y", 11.0, "M", false, false, ""));
+        etudiants.add(new Etudiant("6", "Nour", "N", 15.0, "F", false, false, ""));
+        etudiants.add(new Etudiant("7", "Amine", "Am", 9.5, "M", false, false, ""));
+        etudiants.add(new Etudiant("8", "Ines", "I", 16.0, "F", false, false, ""));
+        etudiants.add(new Etudiant("9", "Karim", "K", 12.0, "M", false, false, ""));
+        etudiants.add(new Etudiant("10", "Maya", "Ma", 13.5, "F", false, false, ""));
+        etudiants.add(new Etudiant("11", "Rayan", "R", 10.5, "M", false, false, ""));
+        etudiants.add(new Etudiant("12", "Salma", "Sa", 14.5, "F", false, false, ""));
 
-        Groupe groupeAnglais = new Groupe(1, "Groupe Anglophone", 3);
-        groupeAnglais.ajouterContrainte(new Contrainte("C1", "ANGLOPHONE", "true"));
-        groupesExistants.add(groupeAnglais);
+        // ===============================
+        //        COVOITURAGES
+        // ===============================
+        Covoiturage c1 = new Covoiturage("COV1");
+        lier(c1, etudiants.get(0));
+        lier(c1, etudiants.get(1));
 
-        Groupe groupeInfo = new Groupe(2, "Groupe Info", 3);
-        groupesExistants.add(groupeInfo);
+        Covoiturage c2 = new Covoiturage("COV2");
+        lier(c2, etudiants.get(2));
+        lier(c2, etudiants.get(3));
+        lier(c2, etudiants.get(4));
 
-        StrategieRegroupement strategie = new premier();
+        Covoiturage c3 = new Covoiturage("COV3");
+        lier(c3, etudiants.get(5));
+        lier(c3, etudiants.get(6));
+        lier(c3, etudiants.get(7));
 
-        System.out.println("--- DÉBUT DU REGROUPEMENT (GL0UTON CLASSIQUE) ---");
+        Covoiturage c4 = new Covoiturage("COV4");
+        lier(c4, etudiants.get(8));
+        lier(c4, etudiants.get(9));
 
-        try {
-            List<Groupe> resultat = strategie.formerGroupes(
-                    listeEtudiants,
-                    groupesExistants
-            );
+        // 11 et 12 restent solos
 
-            for (Groupe g : resultat) {
-                System.out.println(g);
-            }
+        int nbGroupes = 4;
+        int tailleMax = 3;
 
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        Covoiturage cov1 = new Covoiturage("COV1");
-        cov1.ajouterParticipant(listeEtudiants.get(0));
-        cov1.ajouterParticipant(listeEtudiants.get(1));
-
-        Covoiturage cov2 = new Covoiturage("COV2");
-        cov2.ajouterParticipant(listeEtudiants.get(2));
-        cov2.ajouterParticipant(listeEtudiants.get(3));
-        cov2.ajouterParticipant(listeEtudiants.get(4));
-
-        listeEtudiants.get(0).setCovoiturage(cov1);
-        listeEtudiants.get(1).setCovoiturage(cov1);
-
-        listeEtudiants.get(2).setCovoiturage(cov2);
-        listeEtudiants.get(3).setCovoiturage(cov2);
-        listeEtudiants.get(4).setCovoiturage(cov2);
-
-        testerStrategie("covoit_bestfit");
-        testerStrategie("covoit_roundrobin");
-        testerStrategie("covoit_forcebrute");
+        // ===============================
+        //        TEST DES ALGOS
+        // ===============================
+        tester(new CovoitGloutonBestFit(), etudiants, nbGroupes, tailleMax);
+        tester(new CovoitGloutonRoundRobin(), etudiants, nbGroupes, tailleMax);
+        tester(new CovoitForceBrute(), etudiants, nbGroupes, tailleMax);
     }
 
-    private static void testerStrategie(String methode) {
-        System.out.println("\n--- Méthode : " + methode + " ---");
+    // ===============================
+    //        TESTEUR
+    // ===============================
+    private static void tester(StrategieRegroupement algo,
+                               List<Etudiant> etudiants,
+                               int nbGroupes,
+                               int tailleMax) {
 
-        try {
-            CreationGroupe cg = new CreationGroupe(
-                    listeEtudiants,
-                    new ArrayList<>(),
-                    1,
-                    3
-            );
-
-            List<Groupe> groupes = cg.creergroupesG(methode);
-
-            for (Groupe g : groupes) {
-                System.out.println(g);
-            }
-
-        } catch (Exception e) {
-            System.err.println("Erreur (" + methode + ") : " + e.getMessage());
+        List<Groupe> groupes = new ArrayList<>();
+        for (int i = 0; i < nbGroupes; i++) {
+            groupes.add(new Groupe(i, "G" + i, tailleMax));
         }
+
+        System.out.println("\n==============================");
+        System.out.println(algo.getNomStrategie());
+        System.out.println("==============================");
+
+        // IMPORTANT : force brute retourne une nouvelle liste
+        groupes = algo.formerGroupes(etudiants, groupes);
+
+        for (Groupe g : groupes) {
+            System.out.println("Groupe " + g.getId() + " : " + g.getMembres());
+        }
+    }
+
+    // ===============================
+    //        UTIL
+    // ===============================
+    private static void lier(Covoiturage c, Etudiant e) {
+        c.ajouterParticipant(e);
+        e.setCovoiturage(c);
     }
 }
